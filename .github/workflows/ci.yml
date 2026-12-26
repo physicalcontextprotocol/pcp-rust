@@ -74,7 +74,8 @@ jobs:
   # pcp-ledger — NON-BLOCKING
   # ===========================================================================
   ledger-build:
-    name: pcp-ledger (non-blocking)
+    # Keep the existing required-check name until branch protection is updated.
+    name: pcp-ledger (known broken — non-blocking)
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
