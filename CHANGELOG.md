@@ -9,6 +9,9 @@ Two crates with independent versions: `physicalcontextprotocol` (protocol core) 
 ## [Unreleased]
 
 ### Changed
+- CI: the pcp-ledger job installs `protobuf-compiler` (etcd-client's build
+  script needs `protoc`), is now blocking, and is renamed
+  `pcp-ledger / build + test`. Branch protection requires the new check.
 - Reject unimplemented Redis and etcd storage operations and reject their
   configuration during ledger initialization instead of reporting success
   or silently using in-memory state.

@@ -4,8 +4,9 @@ name: pcp-rust CI
 # about which is which:
 #
 #   pcp-core  — builds clean, 43 unit tests pass. BLOCKING.
-#   pcp-ledger — builds locally; CI remains NON-BLOCKING. The storage
-#                 implementations are incomplete; see README.md.
+#   pcp-ledger — builds and its 7 unit tests pass in CI. BLOCKING.
+#                 Persistent backends are still unimplemented and are
+#                 rejected explicitly; see README.md.
 
 on:
   push:
@@ -71,13 +72,11 @@ jobs:
           echo "pyo3 is correctly gated behind an optional feature"
 
   # ===========================================================================
-  # pcp-ledger — NON-BLOCKING
+  # pcp-ledger — BLOCKING
   # ===========================================================================
   ledger-build:
-    # Keep the existing required-check name until branch protection is updated.
-    name: pcp-ledger (known broken — non-blocking)
+    name: pcp-ledger / build + test
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -118,7 +117,7 @@ jobs:
           echo "| Job | Blocking? | Result |" >> "$GITHUB_STEP_SUMMARY"
           echo "|-----|-----------|--------|" >> "$GITHUB_STEP_SUMMARY"
           echo "| core-build   | **yes** | ${{ needs.core-build.result }}   |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| ledger-build | no      | ${{ needs.ledger-build.result }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| ledger-build | **yes** | ${{ needs.ledger-build.result }} |" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "\`ledger-build\` is non-blocking. A passing build does not" >> "$GITHUB_STEP_SUMMARY"
-          echo "establish persistence or functional completeness." >> "$GITHUB_STEP_SUMMARY"
+          echo "Both crates build and test cleanly. A passing ledger build does" >> "$GITHUB_STEP_SUMMARY"
+          echo "not establish persistence: Redis/etcd backends are rejected explicitly." >> "$GITHUB_STEP_SUMMARY"

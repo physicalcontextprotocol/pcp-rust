@@ -28,7 +28,7 @@ The ledger crate is **not** published.
 | Crate | Builds? | Tests | Supported? |
 |---|---|---|---|
 | `pcp-core` | yes | **43 pass, 0 fail** | best-effort |
-| `pcp-ledger` | yes, locally | 7 pass locally | no |
+| `pcp-ledger` | yes | **7 pass, 0 fail** | no |
 
 Both crates contain unfinished functionality. In particular, the ledger
 does not provide persistent storage.
@@ -85,7 +85,8 @@ The default ledger keeps its state in memory and does not provide
 persistence. The in-memory backend's update notifications are also
 placeholders. Do not rely on the ledger for durable state.
 
-The ledger CI job remains non-blocking.
+The ledger CI job is blocking: `cargo build` and `cargo test` (including the
+storage-backend rejection tests) must pass on every PR.
 
 ## Open structural questions
 
