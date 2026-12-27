@@ -84,6 +84,13 @@ jobs:
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
 
+      # etcd-client's build script compiles the etcd protobuf definitions and
+      # requires `protoc`. Without it the job fails before compiling any of
+      # this crate's code, which is why the ledger leg had never actually run
+      # in CI. The runner image does not ship protoc, so install it here.
+      - name: Install protobuf compiler
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+
       - name: Cache Cargo
         uses: Swatinem/rust-cache@v2
         with:
