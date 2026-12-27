@@ -9,6 +9,9 @@ Two crates with independent versions: `physicalcontextprotocol` (protocol core) 
 ## [Unreleased]
 
 ### Changed
+- Reject unimplemented Redis and etcd storage operations and reject their
+  configuration during ledger initialization instead of reporting success
+  or silently using in-memory state.
 - **Protocol renamed to PCP.** The acronym is now **PCP** and the expanded
   name is **Physical Context Protocol** (was "Physical Model Context
   Protocol"). Public types follow: `PMCPServer` -> `PCPServer`,

@@ -71,6 +71,10 @@ impl LedgerAPI {
     }
 
     pub async fn initialize(&self) -> Result<(), String> {
+        if self.config.redis_url.is_some() || !self.config.etcd_endpoints.is_empty() {
+            return Err("Redis and etcd storage backends are not implemented".to_string());
+        }
+
         let default_bounds = ZoneBounds::new(0.0, 100.0, 0.0, 100.0, 0.0, 10.0);
 
         for i in 0..self.config.num_zones {
@@ -294,6 +298,24 @@ mod tests {
 
         let metrics = ledger.get_metrics().await;
         assert_eq!(metrics.total_zones, 4);
+    }
+
+    #[tokio::test]
+    async fn external_storage_configuration_is_rejected() {
+        for config in [
+            LedgerConfig {
+                redis_url: Some("redis://localhost".to_string()),
+                ..LedgerConfig::default()
+            },
+            LedgerConfig {
+                etcd_endpoints: vec!["localhost".to_string()],
+                ..LedgerConfig::default()
+            },
+        ] {
+            let ledger = LedgerAPI::new(config);
+            assert!(ledger.initialize().await.unwrap_err().contains("not implemented"));
+            assert_eq!(ledger.get_metrics().await.total_zones, 0);
+        }
     }
 
     #[tokio::test]
